@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080b13">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="LIFE TROPHY">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/trophy-192.png">
+<title>LIFE TROPHY</title>
+<style>
+:root{color-scheme:dark;--bg:#080b13;--panel:#111827;--panel2:#151f31;--line:#25334a;--blue:#3988ff;--cyan:#67c7ff;--muted:#93a2b8;--white:#f4f7fc;--gold:#e8bd54}
+*{box-sizing:border-box}
+html,body{width:100%;height:100%;margin:0;overflow:hidden}
+body{background:radial-gradient(ellipse at 50% -20%,#142849 0,transparent 55%),var(--bg);color:var(--white);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overscroll-behavior:none}
+header{position:fixed;top:0;left:0;right:0;height:calc(58px + env(safe-area-inset-top));padding:calc(12px + env(safe-area-inset-top)) 18px 10px;background:#080b13ed;backdrop-filter:blur(16px);z-index:5;border-bottom:1px solid #1b2940}
+.brand{display:flex;align-items:center;gap:10px;font-weight:850;letter-spacing:2px;font-size:15px}.brand img{width:28px;height:28px}
+main{position:absolute;top:calc(58px + env(safe-area-inset-top));bottom:calc(67px + env(safe-area-inset-bottom));left:0;right:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:16px 16px 24px;max-width:712px;margin:0 auto}
+.level-card,.card{background:linear-gradient(145deg,#151f31,#0f1624);border:1px solid var(--line);border-radius:18px;padding:17px;margin-bottom:14px;box-shadow:0 12px 30px #0003}
+.level-row{display:flex;align-items:center;justify-content:space-between;gap:12px}.level{font-size:23px;font-weight:900;letter-spacing:1px}.xp{color:var(--cyan);font-weight:750;font-variant-numeric:tabular-nums}.track{height:9px;background:#26344a;border-radius:20px;overflow:hidden;margin:13px 0 7px}.fill{height:100%;width:0;background:linear-gradient(90deg,#2873e9,#68caff);border-radius:20px;transition:width .35s}.muted{color:var(--muted)}.small{font-size:12px}.section-title{font-size:17px;font-weight:800;margin:23px 2px 12px}.empty{padding:24px 12px;text-align:center;color:var(--muted);border:1px dashed #34445e;border-radius:16px;line-height:1.6}
+.trophy{display:flex;gap:13px;align-items:center;padding:13px;border:1px solid var(--line);background:#101827;border-radius:15px;margin-bottom:10px}.cup{width:54px;height:54px;flex:none;display:grid;place-items:center;background:linear-gradient(145deg,#233a5b,#101a2b);border-radius:14px}.cup svg{width:38px;height:38px}.tinfo{min-width:0;flex:1}.tinfo strong{display:block;font-size:15px;overflow-wrap:anywhere}.tinfo p{margin:4px 0 0;color:var(--muted);font-size:12px}.xp-pill{font-size:12px;color:var(--cyan);font-weight:800;white-space:nowrap}
+button,.btn{border:0;border-radius:12px;background:linear-gradient(135deg,#2876ef,#3c9bff);color:white;padding:12px 15px;font-weight:800;font-size:14px;cursor:pointer}.secondary{background:#1b2a40;border:1px solid #344964;color:#dceaff}.danger{background:#3a2028;color:#ffc2c8}.full{width:100%}.actions{display:flex;gap:8px;margin-top:12px}.actions button{flex:1}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:10;background:#0b111def;backdrop-filter:blur(18px);border-top:1px solid #26334a;display:flex;justify-content:space-around;padding:7px 4px calc(7px + env(safe-area-inset-bottom));min-height:calc(60px + env(safe-area-inset-bottom))}
+nav button{background:transparent;color:#8495ad;padding:5px 2px;flex:1;font-size:10px;border-radius:10px;min-width:0}nav button.active{color:#7bc5ff;background:#172a44}nav .navico{display:block;font-size:18px;margin-bottom:2px}
+.view{display:none}.view.active{display:block}
+label{display:block;font-size:12px;color:#aab8ca;margin:13px 0 6px}input,select,textarea{width:100%;padding:13px;border-radius:11px;border:1px solid #34445d;background:#0b1320;color:white;font:inherit;outline:none}textarea{min-height:75px;resize:vertical}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#0d1625;border:1px solid #273851;border-radius:14px;padding:14px}.stat b{font-size:23px;display:block;margin-bottom:4px}.tier{display:inline-block;border-radius:20px;padding:4px 9px;font-size:10px;font-weight:850;letter-spacing:.7px;background:#25344a;color:#c5d5eb}.tier.Gold{background:#47391d;color:#ffdc81}.tier.Silver{background:#303d50;color:#dce9f8}.tier.Bronze{background:#493322;color:#efb98b}.tier.Plastik{background:#253a50;color:#a9d8f6}
+.profile-hero{position:relative;margin:0 0 58px;border:1px solid #2b4568;border-radius:19px;background:#101b2c;min-height:190px}
+.profile-cover{height:178px;border-radius:18px 18px 0 0;background:linear-gradient(135deg,#18375d,#101827 65%,#263d5d);background-position:center;background-size:cover;position:relative;overflow:hidden}
+.profile-cover:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#080b13b8,transparent 70%)}
+.cover-hint{position:absolute;right:13px;top:12px;z-index:1;font-size:10px;letter-spacing:1px;color:#e5f3ff;background:#07101db8;padding:6px 9px;border-radius:20px}
+.profile-identity{display:flex;align-items:flex-end;gap:13px;padding:0 16px;position:relative;margin-top:-47px;z-index:2}
+.profile-img{width:94px;height:94px;flex:none;border-radius:50%;object-fit:cover;border:4px solid #101827;background:#1a2c46;box-shadow:0 5px 20px #0008}
+.profile-meta{min-width:0;padding-bottom:7px}.profile-meta h2{margin:0 0 5px;font-size:20px;overflow-wrap:anywhere}.profile-meta .xp{font-size:12px}
+.profile-summary{display:flex;gap:8px;padding:14px 16px 15px}.profile-chip{flex:1;background:#0c1625;border:1px solid #253851;border-radius:12px;padding:10px;text-align:center}.profile-chip b{display:block;font-size:18px}.profile-chip span{font-size:10px;color:var(--muted)}
+.toast{position:fixed;top:calc(75px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:#1c3554;border:1px solid #4b8dd5;padding:11px 16px;border-radius:12px;z-index:30;box-shadow:0 8px 25px #0008;display:none;max-width:90%;text-align:center}
+.modal{position:fixed;inset:0;background:#000a;z-index:20;display:none;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}.modalbox{width:100%;max-width:440px;background:#111b2b;border:1px solid #3b5273;border-radius:20px;padding:22px;text-align:center}.modalbox .bigcup{width:105px;height:105px;margin:4px auto 15px}.modalbox h2{margin:8px 0}.modalbox p{color:#b4c3d8}
+@media(max-width:370px){nav button{font-size:9px}.navico{font-size:16px!important}.profile-img{width:82px;height:82px}.profile-meta h2{font-size:17px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><img src="icons/trophy-192.png" alt=""> LIFE TROPHY</div></header>
+<main id="app-main">
+<section id="home" class="view active">
+<div class="level-card"><div class="level-row"><div><div class="muted small">TWÓJ POZIOM</div><div class="level" id="level">LEVEL 01</div></div><div class="xp" id="xp-total">0 XP</div></div><div class="track"><div class="fill" id="xp-fill"></div></div><div class="row-between small muted"><span id="xp-progress">0 / 1000 XP</span><span id="xp-next">1000 XP do kolejnego poziomu</span></div></div>
+<div class="row-between"><div class="section-title" style="margin-top:10px">Aktywne trofea</div><button onclick="showView('add')" style="padding:9px 12px">+ Dodaj</button></div><div id="active-list"></div>
+<div class="section-title">Ostatnio zdobyte</div><div id="recent-list"></div>
+</section>
+<section id="add" class="view"><div class="section-title" style="margin-top:4px">Nowe trofeum</div><div class="card">
+<label for="tname">Nazwa osiągnięcia</label><input id="tname" maxlength="70" placeholder="Np. Posprzątałem pokój">
+<label for="tdesc">Opis / warunek zaliczenia</label><textarea id="tdesc" maxlength="240" placeholder="Co trzeba zrobić, żeby zdobyć trofeum?"></textarea>
+<label for="tcategory">Kategoria</label><select id="tcategory"><option>Codzienność</option><option>Sport i forma</option><option>Zdrowie</option><option>Nauka</option><option>Dyscyplina</option><option>Finanse</option><option>Praca</option><option>Odwaga i wyzwania</option><option>Inne</option></select>
+<label for="ttier">Poziom trofeum</label><select id="ttier" onchange="setSuggestedXP()"><option value="Plastik">Plastik</option><option value="Bronze">Bronze</option><option value="Silver">Silver</option><option value="Gold">Gold</option></select>
+<label for="txp">Nagroda XP</label><input id="txp" type="number" min="10" max="350" value="25"><p class="small muted" id="xp-hint">Plastik: 10–30 XP (sugerowane 25)</p>
+<button class="full" onclick="createTrophy()">Zapisz trofeum</button><p class="small muted">Po zapisaniu wpis trafia do dziennika. Nie można go usunąć z aplikacji. Możesz zdobywać kolejne instancje tego samego osiągnięcia.</p>
+</div></section>
+<section id="journal" class="view"><div class="section-title" style="margin-top:4px">Dziennik trofeów</div><div id="journal-list"></div></section>
+<section id="collection" class="view"><div class="section-title" style="margin-top:4px">Kolekcja</div><div class="grid" id="collection-stats"></div><div class="section-title">Zdobyte trofea</div><div id="collection-list"></div></section>
+<section id="stats" class="view"><div class="section-title" style="margin-top:4px">Statystyki</div><div class="grid" id="stats-grid"></div><div class="card" style="margin-top:14px"><div class="row-between"><b>Łączne doświadczenie</b><b class="xp" id="stats-xp">0 XP</b></div><div class="track"><div class="fill" id="stats-fill"></div></div><div class="small muted">Każdy kolejny poziom wymaga 1000 XP.</div></div></section>
+<section id="profile" class="view"><div class="section-title" style="margin-top:4px">Profil gracza</div>
+<div class="profile-hero"><div class="profile-cover" id="profile-cover"><span class="cover-hint">PLAYER PROFILE</span></div><div class="profile-identity"><img id="avatar" class="profile-img" alt="Zdjęcie profilowe"><div class="profile-meta"><h2 id="profile-name">Gracz</h2><div class="xp" id="profile-level">LEVEL 01</div></div></div><div class="profile-summary"><div class="profile-chip"><b id="profile-earned">0</b><span>ZDOBYTE</span></div><div class="profile-chip"><b id="profile-active">0</b><span>AKTYWNE</span></div><div class="profile-chip"><b id="profile-total-xp">0</b><span>ŁĄCZNE XP</span></div></div></div>
+<div class="card"><b>Personalizacja profilu</b><label for="pname">Nazwa gracza</label><input id="pname" maxlength="30" placeholder="Wpisz nazwę"><label for="pavatar">Zdjęcie profilowe</label><input id="pavatar" type="file" accept="image/*"><label for="pcover">Zdjęcie w tle profilu</label><input id="pcover" type="file" accept="image/*"><p class="small muted">Wskazówka: szerokie zdjęcie najlepiej wygląda jako tło profilu.</p><div class="actions"><button class="full" onclick="saveProfile()">Zapisz profil</button></div></div>
+<div class="card"><b>Twoje dane</b><p class="small muted">Postępy są przechowywane lokalnie na tym urządzeniu. Regularnie eksportuj kopię zapasową, aby nie stracić trofeów przy zmianie telefonu lub czyszczeniu danych Safari.</p><div class="actions"><button class="secondary" onclick="exportData()">Eksportuj kopię</button><button class="secondary" onclick="restoreLatestBackup()">Odzyskaj zapis</button><button class="secondary" onclick="document.getElementById('import-file').click()">Importuj kopię</button></div><input id="import-file" type="file" accept="application/json" style="display:none" onchange="importData(event)"></div>
+</section>
+</main>
+<nav>
+<button class="active" data-view="home" onclick="showView('home')"><span class="navico">⌂</span>Główna</button>
+<button data-view="add" onclick="showView('add')"><span class="navico">＋</span>Dodaj</button>
+<button data-view="journal" onclick="showView('journal')"><span class="navico">▤</span>Dziennik</button>
+<button data-view="collection" onclick="showView('collection')"><span class="navico">♜</span>Kolekcja</button>
+<button data-view="stats" onclick="showView('stats')"><span class="navico">▥</span>Statystyki</button>
+<button data-view="profile" onclick="showView('profile')"><span class="navico">◉</span>Profil</button>
+</nav>
+<div class="toast" id="toast"></div>
+<div class="modal" id="award-modal"><div class="modalbox"><div class="bigcup" id="award-cup"></div><div class="tier" id="award-tier">GOLD</div><h2>Trofeum zdobyte!</h2><p id="award-title"></p><div class="xp" id="award-xp"></div><button class="full" style="margin-top:18px" onclick="closeAward()">Świetnie!</button></div></div>
+<script>
+const XP={Plastik:{min:10,max:30,default:25},Bronze:{min:40,max:80,default:50},Silver:{min:100,max:180,default:125},Gold:{min:200,max:350,default:250}};
+const colors={Plastik:["#9dcbe9","#e6f5ff"],Bronze:["#9b6039","#f1bd8b"],Silver:["#9eafc4","#f4f7ff"],Gold:["#bd8b27","#ffe59a"]};
+const cupSVG=tier=>{let c=colors[tier]||colors.Plastik;return `<svg viewBox="0 0 100 100" aria-label="Pucharek"><defs><linearGradient id="g${tier}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${c[1]}"/><stop offset=".48" stop-color="${c[0]}"/><stop offset="1" stop-color="#52647b"/></linearGradient></defs><path d="M27 13h46v18c0 20-9 31-23 35C36 60 27 51 27 31z" fill="url(#g${tier})" stroke="${c[1]}" stroke-width="2"/><path d="M27 22H12v9c0 15 9 23 23 23M73 22h15v9c0 15-9 23-23 23" fill="none" stroke="${c[0]}" stroke-width="7" stroke-linecap="round"/><path d="M50 66v13M34 84h32" stroke="${c[1]}" stroke-width="7" stroke-linecap="round"/><path d="M39 21h22" stroke="#fff" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/></svg>`};
+let data={items:[],profile:{name:"Gracz",avatar:"",cover:""}};
+let dbPromise=null,writeQueue=Promise.resolve(),persistenceReady=false;
+const DB_NAME="LIFETROPHY_STORAGE",DB_VERSION=1,STATE_KEY="main";
+function openDB(){if(dbPromise)return dbPromise;dbPromise=new Promise((resolve,reject)=>{if(!("indexedDB" in window)){reject(new Error("IndexedDB unavailable"));return}const req=indexedDB.open(DB_NAME,DB_VERSION);req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains("state"))db.createObjectStore("state");if(!db.objectStoreNames.contains("backups"))db.createObjectStore("backups",{autoIncrement:true})};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)});return dbPromise}
+function idbGet(store,key){return openDB().then(db=>new Promise((resolve,reject)=>{const tx=db.transaction(store,"readonly"),req=tx.objectStore(store).get(key);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)}))}
+function idbPut(store,value,key){return openDB().then(db=>new Promise((resolve,reject)=>{const tx=db.transaction(store,"readwrite"),obj=tx.objectStore(store);key===undefined?obj.put(value):obj.put(value,key);tx.oncomplete=()=>resolve(true);tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||new Error("Storage transaction aborted"))}))}
+async function pruneBackups(){try{const db=await openDB();await new Promise((resolve,reject)=>{const tx=db.transaction("backups","readwrite"),store=tx.objectStore("backups"),req=store.getAllKeys();req.onsuccess=()=>{const keys=req.result||[];keys.slice(0,Math.max(0,keys.length-10)).forEach(k=>store.delete(k))};tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)})}catch(e){}}
+function normalizeData(v){if(v&&Array.isArray(v.items)){v.profile={name:"Gracz",avatar:"",cover:"",...(v.profile||{})};return v}return {items:[],profile:{name:"Gracz",avatar:"",cover:""}}}
+async function initPersistence(){let loaded=null;try{const saved=await idbGet("state",STATE_KEY);if(saved&&saved.payload)loaded=JSON.parse(saved.payload)}catch(e){}if(!loaded){try{const raw=localStorage.getItem("lifeTrophyData");if(raw)loaded=JSON.parse(raw)}catch(e){}}data=normalizeData(loaded);persistenceReady=true;render();setSuggestedXP();if(!loaded){try{await persistSnapshot()}catch(e){}}try{if(navigator.storage&&navigator.storage.persist)await navigator.storage.persist()}catch(e){}}
+async function persistSnapshot(){const snapshot=JSON.stringify(data);let localOK=false;try{localStorage.setItem("lifeTrophyData",snapshot);localOK=true}catch(e){}try{await idbPut("state",{payload:snapshot,savedAt:Date.now()},STATE_KEY);await idbPut("backups",{payload:snapshot,savedAt:Date.now()});await pruneBackups();return true}catch(e){if(localOK)return true;throw e}}
+function save(){render();if(!persistenceReady)return;const snapshot=JSON.stringify(data);try{localStorage.setItem("lifeTrophyData",snapshot)}catch(e){}writeQueue=writeQueue.then(()=>persistSnapshot()).catch(()=>{toast("Uwaga: nie udało się zapisać danych. Wyeksportuj kopię zapasową!")})}
+window.addEventListener("pagehide",()=>{if(!persistenceReady)return;try{localStorage.setItem("lifeTrophyData",JSON.stringify(data))}catch(e){}writeQueue=writeQueue.then(()=>persistSnapshot()).catch(()=>{})});
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"&&persistenceReady){try{localStorage.setItem("lifeTrophyData",JSON.stringify(data))}catch(e){}writeQueue=writeQueue.then(()=>persistSnapshot()).catch(()=>{})}});
+function totalXP(){return data.items.filter(x=>x.done).reduce((s,x)=>s+(Number(x.xp)||0),0)}
+function level(){return Math.floor(totalXP()/1000)+1}
+function dateNow(){return new Date().toLocaleString("pl-PL",{dateStyle:"short",timeStyle:"short"})}
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function trophyCard(x,withAction=false){return `<div class="trophy"><div class="cup">${cupSVG(x.tier)}</div><div class="tinfo"><strong>${esc(x.name)}</strong><p>${esc(x.category)} · <span class="tier ${esc(x.tier)}">${esc(x.tier)}</span></p><p>${x.done?"Zdobyto: "+esc(x.completedAt):"Dodano: "+esc(x.createdAt)}</p></div><div class="xp-pill">+${Number(x.xp)||0} XP</div></div>${withAction&&!x.done?`<button class="full" onclick="completeTrophy('${esc(x.id)}')">Zdobywam trofeum</button>`:""}`}
+function render(){
+ const xp=totalXP(),lv=level(),prog=xp%1000,earned=data.items.filter(x=>x.done),active=data.items.filter(x=>!x.done);
+ document.getElementById("level").textContent=`LEVEL ${String(lv).padStart(2,"0")}`;
+ document.getElementById("xp-total").textContent=`${xp.toLocaleString("pl-PL")} XP`;
+ document.getElementById("xp-progress").textContent=`${prog} / 1000 XP`;
+ document.getElementById("xp-next").textContent=`${1000-prog} XP do kolejnego poziomu`;
+ document.getElementById("xp-fill").style.width=(prog/10)+"%";
+ document.getElementById("active-list").innerHTML=active.length?active.slice().reverse().map(x=>trophyCard(x,true)).join(""):`<div class="empty">Nie masz aktywnych trofeów.<br>Dodaj pierwsze osiągnięcie i zacznij zbierać XP.</div>`;
+ document.getElementById("recent-list").innerHTML=earned.length?earned.slice().reverse().slice(0,3).map(x=>trophyCard(x)).join(""):`<div class="empty">Twoje zdobyte trofea pojawią się tutaj.</div>`;
+ document.getElementById("journal-list").innerHTML=data.items.length?data.items.slice().reverse().map(x=>trophyCard(x)).join(""):`<div class="empty">Dziennik jest pusty. Pierwsze trofeum zapisze się tutaj na stałe.</div>`;
+ document.getElementById("collection-list").innerHTML=earned.length?earned.slice().reverse().map(x=>trophyCard(x)).join(""):`<div class="empty">Jeszcze nie zdobyłeś żadnego trofeum.</div>`;
+ document.getElementById("collection-stats").innerHTML=Object.keys(XP).map(t=>`<div class="stat"><div class="muted small">${t.toUpperCase()}</div><b>${earned.filter(x=>x.tier===t).length}</b><span class="small muted">zdobytych</span></div>`).join("");
+ document.getElementById("stats-grid").innerHTML=`<div class="stat"><b>LEVEL ${String(lv).padStart(2,"0")}</b><span class="small muted">aktualny poziom</span></div><div class="stat"><b>${xp}</b><span class="small muted">łączne XP</span></div><div class="stat"><b>${earned.length}</b><span class="small muted">zdobyte trofea</span></div><div class="stat"><b>${active.length}</b><span class="small muted">aktywne trofea</span></div>`;
+ document.getElementById("stats-xp").textContent=xp+" XP";document.getElementById("stats-fill").style.width=(prog/10)+"%";
+ document.getElementById("profile-name").textContent=data.profile.name||"Gracz";
+ document.getElementById("profile-level").textContent=`LEVEL ${String(lv).padStart(2,"0")}`;
+ document.getElementById("pname").value=data.profile.name||"";
+ document.getElementById("avatar").src=data.profile.avatar||"icons/trophy-192.png";
+ document.getElementById("profile-cover").style.backgroundImage=data.profile.cover?`linear-gradient(0deg,#080b13a0,transparent),url("${data.profile.cover}")`:"linear-gradient(135deg,#18375d,#101827 65%,#263d5d)";
+ document.getElementById("profile-earned").textContent=earned.length;
+ document.getElementById("profile-active").textContent=active.length;
+ document.getElementById("profile-total-xp").textContent=xp.toLocaleString("pl-PL");
+}
+function showView(id){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===id));document.getElementById("app-main").scrollTop=0;render()}
+function setSuggestedXP(){let t=document.getElementById("ttier").value;document.getElementById("txp").value=XP[t].default;document.getElementById("txp").max=XP[t].max;document.getElementById("txp").min=XP[t].min;document.getElementById("xp-hint").textContent=`${t}: ${XP[t].min}–${XP[t].max} XP (sugerowane ${XP[t].default})`}
+function toast(s){let e=document.getElementById("toast");e.textContent=s;e.style.display="block";clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>e.style.display="none",2400)}
+function createTrophy(){let name=document.getElementById("tname").value.trim(),desc=document.getElementById("tdesc").value.trim(),tier=document.getElementById("ttier").value,xp=Number(document.getElementById("txp").value);if(!name){toast("Wpisz nazwę trofeum");return}if(!Number.isInteger(xp)||xp<XP[tier].min||xp>XP[tier].max){toast(`Dla ${tier} wybierz ${XP[tier].min}–${XP[tier].max} XP`);return}data.items.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),name,desc,category:document.getElementById("tcategory").value,tier,xp,done:false,createdAt:dateNow(),completedAt:null});["tname","tdesc"].forEach(id=>document.getElementById(id).value="");save();showView("home");toast("Trofeum dodane do dziennika")}
+function completeTrophy(id){let x=data.items.find(x=>x.id===id);if(!x||x.done)return;x.done=true;x.completedAt=dateNow();save();document.getElementById("award-cup").innerHTML=cupSVG(x.tier);document.getElementById("award-tier").textContent=x.tier;document.getElementById("award-tier").className="tier "+x.tier;document.getElementById("award-title").textContent=x.name;document.getElementById("award-xp").textContent=`+${x.xp} XP`;document.getElementById("award-modal").classList.add("show")}
+function closeAward(){document.getElementById("award-modal").classList.remove("show")}
+function resizeImage(file,maxSide,quality){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onerror=reject;reader.onload=()=>{const img=new Image();img.onerror=reject;img.onload=()=>{const scale=Math.min(1,maxSide/Math.max(img.width,img.height)),canvas=document.createElement("canvas");canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);resolve(canvas.toDataURL("image/jpeg",quality))};img.src=reader.result};reader.readAsDataURL(file)})}
+async function saveProfile(){const name=document.getElementById("pname").value.trim()||"Gracz",a=document.getElementById("pavatar").files[0],c=document.getElementById("pcover").files[0];try{data.profile.name=name;if(a)data.profile.avatar=await resizeImage(a,600,.84);if(c)data.profile.cover=await resizeImage(c,1500,.82);save();document.getElementById("pavatar").value="";document.getElementById("pcover").value="";toast("Profil zapisany")}catch(e){toast("Nie udało się wczytać zdjęcia. Spróbuj innego pliku.")}}
+async function restoreLatestBackup(){try{const db=await openDB(),items=await new Promise((resolve,reject)=>{const tx=db.transaction("backups","readonly"),req=tx.objectStore("backups").getAll();req.onsuccess=()=>resolve(req.result||[]);req.onerror=()=>reject(req.error)});if(!items.length){toast("Brak automatycznej kopii do odzyskania");return}items.sort((a,b)=>(a.savedAt||0)-(b.savedAt||0));const latest=JSON.parse(items[items.length-1].payload);if(!Array.isArray(latest.items))throw new Error("Invalid backup");if(!confirm("Przywrócić ostatni automatyczny zapis? Obecny stan zostanie zastąpiony."))return;data=normalizeData(latest);save();toast("Odzyskano ostatni automatyczny zapis")}catch(e){toast("Nie udało się odzyskać automatycznej kopii")}}
+function exportData(){let blob=new Blob([JSON.stringify({...data,backupCreatedAt:new Date().toISOString()},null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="life-trophy-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let v=JSON.parse(r.result);if(!Array.isArray(v.items)||!v.profile)throw 0;data=v;data.profile={name:"Gracz",avatar:"",cover:"",...v.profile};save();toast("Kopia zaimportowana")}catch(_){toast("Nieprawidłowy plik kopii")}e.target.value=""};r.readAsText(f)}
+if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+initPersistence().catch(()=>{persistenceReady=true;render();setSuggestedXP();toast("Pamięć trwała niedostępna – zrób kopię zapasową")});
+</script>
+</body></html>
